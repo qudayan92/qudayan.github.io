@@ -1,0 +1,15 @@
+﻿{{ define "main" }}
+  {{ with .Content }}{{ . }}{{ end }}
+  <div class="post-list">
+    {{ range .Pages }}
+    <article class="post-card">
+      <h2 class="post-title"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+      <div class="post-meta">
+        <time>{{ .Date.Format "2006-01-02" }}</time>
+        {{ with .Params.categories }}&middot; {{ range . }}<a href="/categories/{{ . | urlize }}">{{ . }}</a>{{ end }}{{ end }}
+      </div>
+      <p class="post-summary">{{ .Summary | plainify | truncate 200 }}</p>
+    </article>
+    {{ end }}
+  </div>
+{{ end }}

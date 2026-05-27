@@ -1,0 +1,8 @@
+﻿{{ define "main" }}
+  <h1 class="page-title">{{ .Title }}</h1>
+  <div class="taxonomy-cloud">
+    {{ range .Pages }}
+      <a href="{{ .RelPermalink }}" class="taxonomy-item">{{ .Title }} <span>({{ len .Pages }})</span></a>
+    {{ end }}
+  </div>
+{{ end }}

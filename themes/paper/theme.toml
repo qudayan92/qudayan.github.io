@@ -1,0 +1,6 @@
+name = "paper"
+license = "MIT"
+description = "Clean, minimal theme for Chinese blogs"
+[author]
+  name = "qudayan"
+  homepage = "https://qudayan92.github.io"

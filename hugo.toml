@@ -1,6 +1,7 @@
 baseURL = "https://qudayan92.github.io/"
 languageCode = "zh-CN"
 title = "qudayan's Blog"
+theme = "paper"
 
 [params]
   author = "qudayan"
