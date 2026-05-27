@@ -160,6 +160,21 @@ main.container { flex: 1; padding-top: 2.5rem; padding-bottom: 3rem; }
 /* ── Page Title ────────────────────────────── */
 .page-title { font-size: 1.8rem; font-weight: 800; margin-bottom: 1.5rem; }
 
+
+/* ── Callout Shortcodes ────────────────────── */
+.callout {
+  border-left: 4px solid var(--accent);
+  padding: 0.75rem 1rem;
+  margin: 1rem 0;
+  border-radius: 0 var(--radius) var(--radius) 0;
+  background: var(--code-bg);
+}
+.callout strong { display: block; margin-bottom: 0.25rem; }
+.callout p { margin-bottom: 0; }
+.callout-tip  { border-left-color: #22c55e; }
+.callout-info { border-left-color: #3b82f6; }
+.callout-warning { border-left-color: #f59e0b; }
+.callout-danger { border-left-color: #ef4444; }
 /* ── Taxonomy Cloud ────────────────────────── */
 .taxonomy-cloud { display: flex; flex-wrap: wrap; gap: 0.6rem; }
 .taxonomy-item {
@@ -170,6 +185,20 @@ main.container { flex: 1; padding-top: 2.5rem; padding-bottom: 3rem; }
 .taxonomy-item span { color: var(--text-muted); font-size: 0.8rem; }
 .taxonomy-item:hover { border-color: var(--accent); background: var(--code-bg); }
 
+
+/* ── Back to Top ───────────────────────────── */
+.back-to-top {
+  position: fixed; bottom: 1.5rem; right: 1.5rem;
+  width: 40px; height: 40px;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  cursor: pointer; font-size: 1.2rem; color: var(--text-muted);
+  text-decoration: none; opacity: 0; transform: translateY(10px);
+  transition: opacity 0.3s, transform 0.3s, border-color 0.15s;
+  z-index: 20; box-shadow: var(--shadow);
+}
+.back-to-top.visible { opacity: 1; transform: translateY(0); }
+.back-to-top:hover { border-color: var(--accent); color: var(--accent); }
 /* ── Footer ────────────────────────────────── */
 .site-footer {
   background: var(--surface); border-top: 1px solid var(--border);

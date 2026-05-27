@@ -37,7 +37,15 @@
   <main class="container">
     {{ block "main" . }}{{ end }}
   </main>
-  <footer class="site-footer">
+    <a href="#" class="back-to-top" id="backToTop" title="回到顶部">&uarr;</a>
+  <script>
+    const btn = document.getElementById('backToTop');
+    window.addEventListener('scroll', () => {
+      btn.classList.toggle('visible', window.scrollY > 300);
+    });
+  </script>
+
+
     <div class="container">
       <p>&copy; {{ now.Year }} {{ .Site.Params.author }} &middot; <a href="/index.xml">RSS</a> &middot; 由 <a href="https://gohugo.io">Hugo</a> 驱动</p>
     </div>
