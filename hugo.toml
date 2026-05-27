@@ -1,0 +1,12 @@
+﻿baseURL = "https://YOUR_USERNAME.github.io/YOUR_REPO/"
+languageCode = "zh-CN"
+title = "My Blog"
+theme = "papermod"
+
+[params]
+  author = "Your Name"
+  description = "Writing from Obsidian, deployed with Hugo"
+
+[markup]
+  [markup.highlight]
+    style = "monokai"
