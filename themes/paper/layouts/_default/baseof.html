@@ -18,7 +18,8 @@
   <meta name="twitter:title" content="{{ if .IsHome }}{{ .Site.Title }}{{ else }}{{ .Title }} - {{ .Site.Title }}{{ end }}">
   <meta name="twitter:description" content="{{ with .Description }}{{ . }}{{ else }}{{ with .Summary }}{{ . | plainify | truncate 160 }}{{ else }}{{ .Site.Params.description }}{{ end }}{{ end }}">
   
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="stylesheet" href="/css/main.css">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="stylesheet" href="/css/main.css">
   {{ range .AlternativeOutputFormats -}}{{ printf `<link rel="%s" type="%s" href="%s" title="%s">` .Rel .MediaType.Type .Permalink $.Site.Title | safeHTML }}{{ end }}
 </head>
 <body>
@@ -30,27 +31,38 @@
         <a href="/posts/">文章</a>
         <a href="/categories/">分类</a>
         <a href="/tags/">标签</a>
-        <a href="/search/">搜索</a><a href="/index.xml" title="RSS 订阅">RSS</a>
+        <a href="/index.xml" title="RSS 订阅">RSS</a>
       </nav>
     </div>
+
+    <!-- Inline Search Bar -->
+    <div class="container">
+      <div class="header-search" id="headerSearch">
+        <input type="text" id="headerSearchInput" class="header-search-input" placeholder="搜索文章..." autocomplete="off">
+        <div id="headerSearchResults" class="header-search-results"></div>
+      </div>
+    </div>
   </header>
+
   <main class="container">
     {{ block "main" . }}{{ end }}
   </main>
-    <a href="#" class="back-to-top" id="backToTop" title="回到顶部">&uarr;</a>
-  <script>
-    const btn = document.getElementById('backToTop');
-    window.addEventListener('scroll', () => {
-      btn.classList.toggle('visible', window.scrollY > 300);
-    });
-  </script>
 
-
+  <footer class="site-footer">
     <div class="container">
       <p>&copy; {{ now.Year }} {{ .Site.Params.author }} &middot; <a href="/index.xml">RSS</a> &middot; 由 <a href="https://gohugo.io">Hugo</a> 驱动</p>
     </div>
   </footer>
+
+  <a href="#" class="back-to-top" id="backToTop" title="回到顶部">&uarr;</a>
+
   <script>
+    // Back to top
+    const btn = document.getElementById('backToTop');
+    window.addEventListener('scroll', () => {
+      btn.classList.toggle('visible', window.scrollY > 300);
+    });
+
     // Reading progress bar
     (function() {
       const bar = document.getElementById('progressBar');
@@ -71,6 +83,74 @@
         setTimeout(() => { btn.textContent = '复制'; btn.classList.remove('copied'); }, 2000);
       });
     }
+
+    // Header search
+    (function() {
+      const input = document.getElementById('headerSearchInput');
+      const results = document.getElementById('headerSearchResults');
+      const wrapper = document.getElementById('headerSearch');
+      let idx = null;
+
+      fetch('/index.json')
+        .then(r => r.json())
+        .then(posts => {
+          idx = posts.map(p => ({
+            title: p.title,
+            summary: p.summary || '',
+            url: p.url,
+            date: p.date,
+            tags: (p.tags || []).join(' '),
+            categories: (p.categories || []).join(' '),
+            content: p.content || ''
+          }));
+        });
+
+      input.addEventListener('input', function() {
+        const q = this.value.trim().toLowerCase();
+        if (!q || !idx) { results.innerHTML = ''; results.classList.remove('active'); return; }
+
+        const found = idx.filter(p => {
+          const haystack = (p.title + ' ' + p.summary + ' ' + p.content + ' ' + p.tags + ' ' + p.categories).toLowerCase();
+          return haystack.includes(q);
+        }).slice(0, 8);
+
+        if (found.length === 0) {
+          results.innerHTML = '<div class="hsr-empty">未找到相关文章</div>';
+          results.classList.add('active');
+          return;
+        }
+
+        results.innerHTML = found.map(p => `
+          <a href="${p.url}" class="hsr-item">
+            <span class="hsr-title">${highlight(p.title, q)}</span>
+            <span class="hsr-date">${p.date}</span>
+            <span class="hsr-summary">${highlight(p.summary.substring(0, 100), q)}</span>
+          </a>
+        `).join('');
+        results.classList.add('active');
+      });
+
+      // Close results on outside click
+      document.addEventListener('click', function(e) {
+        if (!wrapper.contains(e.target)) {
+          results.classList.remove('active');
+        }
+      });
+
+      // Close on Escape
+      input.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape') {
+          input.value = '';
+          results.classList.remove('active');
+          input.blur();
+        }
+      });
+
+      function highlight(text, q) {
+        const re = new RegExp(`(${q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})`, 'gi');
+        return text.replace(re, '<mark>$1</mark>');
+      }
+    })();
   </script>
 </body>
 </html>
