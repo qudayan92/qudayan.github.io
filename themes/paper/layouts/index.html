@@ -1,11 +1,16 @@
-{{ define "main" }}
-  {{ with .Content }}{{ . }}{{ end }}
+﻿{{ define "main" }}
+  <div class="home-intro">
+    <h1>{{ .Site.Title }}</h1>
+    <p>{{ .Site.Params.description }}</p>
+  </div>
+
   <div class="post-list">
     {{ range .Site.RegularPages }}
     <article class="post-card">
       <h2 class="post-title"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
       <div class="post-meta">
         <time>{{ .Date.Format "2006-01-02" }}</time>
+        &middot; {{ .ReadingTime }} min read
         {{ with .Params.categories }}&middot; {{ range . }}<a href="/categories/{{ . | urlize }}">{{ . }}</a>{{ end }}{{ end }}
       </div>
       <p class="post-summary">{{ .Summary | plainify | truncate 200 }}</p>

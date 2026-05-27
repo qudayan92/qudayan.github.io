@@ -4,10 +4,19 @@
     <h1>{{ .Title }}</h1>
     <div class="post-meta">
       <time>{{ .Date.Format "2006-01-02" }}</time>
+      &middot; <span title="Estimated reading time">{{ .ReadingTime }} min read</span>
       {{ with .Params.categories }}&middot; {{ range . }}<a href="/categories/{{ . | urlize }}">{{ . }}</a>{{ end }}{{ end }}
       {{ with .Params.tags }}&middot; {{ range . }}<a href="/tags/{{ . | urlize }}">#{{ . }}</a>{{ end }}{{ end }}
     </div>
   </header>
+
+  {{ if .TableOfContents }}
+  <details class="toc" open>
+    <summary>Table of Contents</summary>
+    {{ .TableOfContents }}
+  </details>
+  {{ end }}
+
   <div class="post-content">
     {{ .Content }}
   </div>
