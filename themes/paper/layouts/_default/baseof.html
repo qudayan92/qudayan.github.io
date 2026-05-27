@@ -30,7 +30,7 @@
         <a href="/posts/">文章</a>
         <a href="/categories/">分类</a>
         <a href="/tags/">标签</a>
-        <a href="/index.xml" title="RSS 订阅">RSS</a>
+        <a href="/search/">搜索</a><a href="/index.xml" title="RSS 订阅">RSS</a>
       </nav>
     </div>
   </header>
@@ -50,5 +50,27 @@
       <p>&copy; {{ now.Year }} {{ .Site.Params.author }} &middot; <a href="/index.xml">RSS</a> &middot; 由 <a href="https://gohugo.io">Hugo</a> 驱动</p>
     </div>
   </footer>
+  <script>
+    // Reading progress bar
+    (function() {
+      const bar = document.getElementById('progressBar');
+      if (!bar) return;
+      window.addEventListener('scroll', () => {
+        const h = document.documentElement.scrollHeight - window.innerHeight;
+        bar.style.width = h > 0 ? (window.scrollY / h * 100) + '%' : '0';
+      });
+    })();
+
+    // Copy code button
+    function copyCode(btn) {
+      const code = btn.parentElement.querySelector('code');
+      if (!code) return;
+      navigator.clipboard.writeText(code.textContent).then(() => {
+        btn.textContent = '已复制';
+        btn.classList.add('copied');
+        setTimeout(() => { btn.textContent = '复制'; btn.classList.remove('copied'); }, 2000);
+      });
+    }
+  </script>
 </body>
 </html>

@@ -35,3 +35,6 @@ ignoreFiles = ["templates/"]
   [[module.mounts]]
     source = "i18n"
     target = "i18n"
+
+[outputs]
+  home = ["HTML", "RSS", "JSON"]

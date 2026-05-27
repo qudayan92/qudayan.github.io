@@ -1,0 +1,11 @@
+﻿[{{ range $index, $page := .Site.RegularPages }}{{ if $index }},{{ end }}
+{
+  "title": {{ $page.Title | jsonify }},
+  "summary": {{ $page.Summary | plainify | jsonify }},
+  "url": {{ $page.RelPermalink | jsonify }},
+  "date": {{ $page.Date.Format "2006年1月2日" | jsonify }},
+  "tags": [{{ range $i, $t := $page.Params.tags }}{{ if $i }},{{ end }}{{ $t | jsonify }}{{ end }}],
+  "categories": [{{ range $i, $c := $page.Params.categories }}{{ if $i }},{{ end }}{{ $c | jsonify }}{{ end }}],
+  "content": {{ $page.Plain | jsonify }}
+}{{ end }}
+]

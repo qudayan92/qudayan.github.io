@@ -1,0 +1,56 @@
+﻿{{ define "main" }}
+<div class="search-container">
+  <input type="text" id="searchInput" class="search-input" placeholder="搜索文章..." autofocus>
+  <div id="searchResults" class="search-results"></div>
+</div>
+
+<script>
+(function() {
+  const input = document.getElementById('searchInput');
+  const results = document.getElementById('searchResults');
+  let idx = null;
+
+  fetch('/index.json')
+    .then(r => r.json())
+    .then(posts => {
+      idx = posts.map(p => ({
+        title: p.title,
+        summary: p.summary || '',
+        url: p.url,
+        date: p.date,
+        tags: (p.tags || []).join(' '),
+        categories: (p.categories || []).join(' '),
+        content: p.content || ''
+      }));
+    });
+
+  input.addEventListener('input', function() {
+    const q = this.value.trim().toLowerCase();
+    if (!q || !idx) { results.innerHTML = ''; return; }
+
+    const found = idx.filter(p => {
+      const haystack = (p.title + ' ' + p.summary + ' ' + p.content + ' ' + p.tags + ' ' + p.categories).toLowerCase();
+      return haystack.includes(q);
+    }).slice(0, 15);
+
+    if (found.length === 0) {
+      results.innerHTML = '<p class="search-empty">未找到相关文章</p>';
+      return;
+    }
+
+    results.innerHTML = found.map(p => `
+      <div class="search-item">
+        <h3><a href="${p.url}">${highlight(p.title, q)}</a></h3>
+        <div class="post-meta">${p.date}</div>
+        <p>${highlight(p.summary.substring(0, 160), q)}</p>
+      </div>
+    `).join('');
+  });
+
+  function highlight(text, q) {
+    const re = new RegExp(`(${q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})`, 'gi');
+    return text.replace(re, '<mark>$1</mark>');
+  }
+})();
+</script>
+{{ end }}
