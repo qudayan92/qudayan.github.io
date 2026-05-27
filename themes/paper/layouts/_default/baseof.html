@@ -32,17 +32,25 @@
         <a href="/categories/">分类</a>
         <a href="/tags/">标签</a>
         <a href="/index.xml" title="RSS 订阅">RSS</a>
+        <button class="search-toggle" id="searchToggle" title="搜索" aria-label="搜索">&#8981;</button>
       </nav>
     </div>
+  </header>
 
-    <!-- Inline Search Bar -->
-    <div class="container">
-      <div class="header-search" id="headerSearch">
-        <input type="text" id="headerSearchInput" class="header-search-input" placeholder="搜索文章..." autocomplete="off">
-        <div id="headerSearchResults" class="header-search-results"></div>
+  <!-- Search Modal -->
+  <div class="search-modal" id="searchModal">
+    <div class="search-modal-backdrop"></div>
+    <div class="search-modal-panel">
+      <div class="search-modal-header">
+        <input type="text" id="modalSearchInput" class="search-modal-input" placeholder="输入关键词搜索..." autocomplete="off" autofocus>
+        <button class="search-modal-close" id="searchModalClose" aria-label="关闭">&times;</button>
+      </div>
+      <div id="modalSearchResults" class="search-modal-results"></div>
+      <div class="search-modal-hint">
+        <kbd>Esc</kbd> 关闭 &middot; <kbd>&uarr;</kbd><kbd>&darr;</kbd> 导航 &middot; <kbd>Enter</kbd> 打开
       </div>
     </div>
-  </header>
+  </div>
 
   <main class="container">
     {{ block "main" . }}{{ end }}
@@ -58,10 +66,12 @@
 
   <script>
     // Back to top
-    const btn = document.getElementById('backToTop');
-    window.addEventListener('scroll', () => {
-      btn.classList.toggle('visible', window.scrollY > 300);
-    });
+    (function() {
+      const btn = document.getElementById('backToTop');
+      window.addEventListener('scroll', () => {
+        btn.classList.toggle('visible', window.scrollY > 300);
+      });
+    })();
 
     // Reading progress bar
     (function() {
@@ -84,12 +94,16 @@
       });
     }
 
-    // Header search
+    // Search modal
     (function() {
-      const input = document.getElementById('headerSearchInput');
-      const results = document.getElementById('headerSearchResults');
-      const wrapper = document.getElementById('headerSearch');
+      const toggle = document.getElementById('searchToggle');
+      const modal = document.getElementById('searchModal');
+      const close = document.getElementById('searchModalClose');
+      const input = document.getElementById('modalSearchInput');
+      const results = document.getElementById('modalSearchResults');
+      const backdrop = modal.querySelector('.search-modal-backdrop');
       let idx = null;
+      let selectedIdx = -1;
 
       fetch('/index.json')
         .then(r => r.json())
@@ -105,46 +119,83 @@
           }));
         });
 
+      function open() {
+        modal.classList.add('active');
+        input.value = '';
+        results.innerHTML = '';
+        selectedIdx = -1;
+        setTimeout(() => input.focus(), 100);
+      }
+
+      function closeModal() {
+        modal.classList.remove('active');
+      }
+
+      toggle.addEventListener('click', open);
+      close.addEventListener('click', closeModal);
+      backdrop.addEventListener('click', closeModal);
+
+      // ⌘K / Ctrl+K shortcut
+      document.addEventListener('keydown', function(e) {
+        if ((e.metaKey || e.ctrlKey) && e.key === 'k') {
+          e.preventDefault();
+          modal.classList.contains('active') ? closeModal() : open();
+        }
+      });
+
       input.addEventListener('input', function() {
         const q = this.value.trim().toLowerCase();
-        if (!q || !idx) { results.innerHTML = ''; results.classList.remove('active'); return; }
+        if (!q || !idx) { results.innerHTML = ''; selectedIdx = -1; return; }
 
         const found = idx.filter(p => {
           const haystack = (p.title + ' ' + p.summary + ' ' + p.content + ' ' + p.tags + ' ' + p.categories).toLowerCase();
           return haystack.includes(q);
-        }).slice(0, 8);
+        }).slice(0, 12);
+
+        selectedIdx = found.length > 0 ? 0 : -1;
 
         if (found.length === 0) {
-          results.innerHTML = '<div class="hsr-empty">未找到相关文章</div>';
-          results.classList.add('active');
+          results.innerHTML = '<div class="smr-empty">未找到相关文章</div>';
           return;
         }
 
-        results.innerHTML = found.map(p => `
-          <a href="${p.url}" class="hsr-item">
-            <span class="hsr-title">${highlight(p.title, q)}</span>
-            <span class="hsr-date">${p.date}</span>
-            <span class="hsr-summary">${highlight(p.summary.substring(0, 100), q)}</span>
+        results.innerHTML = found.map((p, i) => `
+          <a href="${p.url}" class="smr-item${i === 0 ? ' selected' : ''}" data-index="${i}">
+            <span class="smr-title">${highlight(p.title, q)}</span>
+            <span class="smr-date">${p.date}</span>
+            <span class="smr-summary">${highlight(p.summary.substring(0, 120), q)}</span>
           </a>
         `).join('');
-        results.classList.add('active');
       });
 
-      // Close results on outside click
-      document.addEventListener('click', function(e) {
-        if (!wrapper.contains(e.target)) {
-          results.classList.remove('active');
-        }
-      });
-
-      // Close on Escape
+      // Keyboard navigation
       input.addEventListener('keydown', function(e) {
-        if (e.key === 'Escape') {
-          input.value = '';
-          results.classList.remove('active');
-          input.blur();
+        const items = results.querySelectorAll('.smr-item');
+        if (e.key === 'ArrowDown') {
+          e.preventDefault();
+          if (items.length === 0) return;
+          selectedIdx = Math.min(selectedIdx + 1, items.length - 1);
+          updateSelection(items);
+        } else if (e.key === 'ArrowUp') {
+          e.preventDefault();
+          if (items.length === 0) return;
+          selectedIdx = Math.max(selectedIdx - 1, 0);
+          updateSelection(items);
+        } else if (e.key === 'Enter') {
+          e.preventDefault();
+          if (selectedIdx >= 0 && items[selectedIdx]) {
+            items[selectedIdx].click();
+          }
+        } else if (e.key === 'Escape') {
+          closeModal();
         }
       });
+
+      function updateSelection(items) {
+        items.forEach((el, i) => el.classList.toggle('selected', i === selectedIdx));
+        const sel = items[selectedIdx];
+        if (sel) sel.scrollIntoView({ block: 'nearest' });
+      }
 
       function highlight(text, q) {
         const re = new RegExp(`(${q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})`, 'gi');
