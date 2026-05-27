@@ -5,7 +5,7 @@ theme = "paper"
 
 [params]
   author = "qudayan"
-  description = "Writing from Obsidian, deployed with Hugo"
+  description = "用 Obsidian 写作，Git 发布，Hugo 构建的个人博客"
 
 [markup]
   [markup.highlight]

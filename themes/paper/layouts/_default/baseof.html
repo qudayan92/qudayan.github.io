@@ -7,7 +7,6 @@
   <meta name="description" content="{{ with .Description }}{{ . }}{{ else }}{{ with .Summary }}{{ . | plainify | truncate 160 }}{{ else }}{{ .Site.Params.description }}{{ end }}{{ end }}">
   {{ with .OutputFormats.Get "rss" -}}{{ printf `<link rel="%s" type="%s" href="%s" title="%s">` .Rel .MediaType.Type .Permalink $.Site.Title | safeHTML }}{{ end }}
   
-  <!-- Open Graph -->
   <meta property="og:title" content="{{ if .IsHome }}{{ .Site.Title }}{{ else }}{{ .Title }} - {{ .Site.Title }}{{ end }}">
   <meta property="og:description" content="{{ with .Description }}{{ . }}{{ else }}{{ with .Summary }}{{ . | plainify | truncate 160 }}{{ else }}{{ .Site.Params.description }}{{ end }}{{ end }}">
   <meta property="og:type" content="{{ if .IsPage }}article{{ else }}website{{ end }}">
@@ -15,7 +14,6 @@
   <meta property="og:site_name" content="{{ .Site.Title }}">
   {{ with .Params.ogImage }}<meta property="og:image" content="{{ . | absURL }}">{{ end }}
   
-  <!-- Twitter Card -->
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="{{ if .IsHome }}{{ .Site.Title }}{{ else }}{{ .Title }} - {{ .Site.Title }}{{ end }}">
   <meta name="twitter:description" content="{{ with .Description }}{{ . }}{{ else }}{{ with .Summary }}{{ . | plainify | truncate 160 }}{{ else }}{{ .Site.Params.description }}{{ end }}{{ end }}">
@@ -28,11 +26,11 @@
     <div class="container">
       <a href="/" class="logo">{{ .Site.Title }}</a>
       <nav>
-        <a href="/">Home</a>
-        <a href="/posts/">Posts</a>
-        <a href="/categories/">Categories</a>
-        <a href="/tags/">Tags</a>
-        <a href="/index.xml" title="RSS">RSS</a>
+        <a href="/">首页</a>
+        <a href="/posts/">文章</a>
+        <a href="/categories/">分类</a>
+        <a href="/tags/">标签</a>
+        <a href="/index.xml" title="RSS 订阅">RSS</a>
       </nav>
     </div>
   </header>
@@ -41,7 +39,7 @@
   </main>
   <footer class="site-footer">
     <div class="container">
-      <p>&copy; {{ now.Year }} {{ .Site.Params.author }} &middot; <a href="/index.xml">RSS</a> &middot; Powered by <a href="https://gohugo.io">Hugo</a></p>
+      <p>&copy; {{ now.Year }} {{ .Site.Params.author }} &middot; <a href="/index.xml">RSS</a> &middot; 由 <a href="https://gohugo.io">Hugo</a> 驱动</p>
     </div>
   </footer>
 </body>

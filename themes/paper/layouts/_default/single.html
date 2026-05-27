@@ -4,7 +4,7 @@
     <h1>{{ .Title }}</h1>
     <div class="post-meta">
       <time>{{ .Date.Format "2006-01-02" }}</time>
-      &middot; <span title="Estimated reading time">{{ .ReadingTime }} min read</span>
+      &middot; <span title="预计阅读时间">阅读约 {{ .ReadingTime }} 分钟</span>
       {{ with .Params.categories }}&middot; {{ range . }}<a href="/categories/{{ . | urlize }}">{{ . }}</a>{{ end }}{{ end }}
       {{ with .Params.tags }}&middot; {{ range . }}<a href="/tags/{{ . | urlize }}">#{{ . }}</a>{{ end }}{{ end }}
     </div>
@@ -12,7 +12,7 @@
 
   {{ if .TableOfContents }}
   <details class="toc" open>
-    <summary>Table of Contents</summary>
+    <summary>目录</summary>
     {{ .TableOfContents }}
   </details>
   {{ end }}
