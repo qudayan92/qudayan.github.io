@@ -12,6 +12,8 @@
   --code-bg: #f5f5f4;
   --radius: 8px;
   --max-w: 720px;
+  --shadow: 0 1px 3px rgba(0,0,0,0.04);
+  --shadow-hover: 0 4px 16px rgba(0,0,0,0.08);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -24,6 +26,8 @@
     --accent: #60a5fa;
     --accent-hover: #93bbfd;
     --code-bg: #1c1917;
+    --shadow: 0 1px 3px rgba(0,0,0,0.2);
+    --shadow-hover: 0 4px 16px rgba(0,0,0,0.4);
   }
 }
 
@@ -70,9 +74,14 @@ main.container { flex: 1; padding-top: 2.5rem; padding-bottom: 3rem; }
 .post-card {
   background: var(--surface); border: 1px solid var(--border);
   border-radius: var(--radius); padding: 1.5rem;
-  transition: border-color 0.15s, box-shadow 0.15s;
+  box-shadow: var(--shadow);
+  transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
 }
-.post-card:hover { border-color: var(--accent); box-shadow: 0 1px 8px rgba(0,0,0,0.06); }
+.post-card:hover {
+  border-color: var(--accent);
+  box-shadow: var(--shadow-hover);
+  transform: translateY(-1px);
+}
 .post-title { font-size: 1.25rem; font-weight: 700; line-height: 1.4; margin-bottom: 0.4rem; }
 .post-title a { color: var(--text); text-decoration: none; }
 .post-title a:hover { color: var(--accent); }
@@ -83,14 +92,16 @@ main.container { flex: 1; padding-top: 2.5rem; padding-bottom: 3rem; }
 
 /* ── Homepage Intro ────────────────────────── */
 .home-intro {
-  background: var(--surface); border: 1px solid var(--border);
+  background: linear-gradient(135deg, var(--surface), var(--code-bg));
+  border: 1px solid var(--border);
   border-radius: var(--radius); padding: 1.5rem 2rem; margin-bottom: 2rem;
+  box-shadow: var(--shadow);
 }
 .home-intro h1 { font-size: 1.5rem; font-weight: 800; margin-bottom: 0.5rem; }
 .home-intro p { color: var(--text-muted); font-size: 0.95rem; }
 
 /* ── Single Post ───────────────────────────── */
-.post-single { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 2rem; }
+.post-single { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 2rem; box-shadow: var(--shadow); }
 .post-header { margin-bottom: 2rem; }
 .post-header h1 { font-size: 1.8rem; font-weight: 800; line-height: 1.35; margin-bottom: 0.5rem; letter-spacing: -0.01em; }
 .post-content { font-size: 1rem; }
@@ -115,6 +126,19 @@ main.container { flex: 1; padding-top: 2.5rem; padding-bottom: 3rem; }
 }
 .post-content pre code { background: none; padding: 0; font-size: 0.85rem; color: #f8f8f2; }
 .post-content img { max-width: 100%; border-radius: var(--radius); margin: 1rem 0; }
+
+/* ── Prev/Next Nav ─────────────────────────── */
+.post-nav {
+  display: flex; justify-content: space-between; gap: 1rem;
+  margin-top: 2.5rem; padding-top: 1.5rem;
+  border-top: 1px solid var(--border);
+}
+.post-nav a {
+  flex: 1; text-decoration: none; font-size: 0.9rem; font-weight: 500;
+  color: var(--text-muted); transition: color 0.15s;
+}
+.post-nav a:hover { color: var(--accent); }
+.post-nav-next { text-align: right; }
 
 /* ── Table of Contents ─────────────────────── */
 .toc {
@@ -162,4 +186,5 @@ main.container { flex: 1; padding-top: 2.5rem; padding-bottom: 3rem; }
   .home-intro { padding: 1.25rem; }
   .site-header .container { flex-direction: column; align-items: flex-start; }
   .site-header nav { flex-wrap: wrap; gap: 0.75rem; }
+  .post-nav { flex-direction: column; }
 }
