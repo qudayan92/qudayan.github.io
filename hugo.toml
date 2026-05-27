@@ -1,9 +1,9 @@
-baseURL = "https://YOUR_USERNAME.github.io/"
+baseURL = "https://qudayan.github.io/"
 languageCode = "zh-CN"
-title = "My Blog"
+title = "qudayan's Blog"
 
 [params]
-  author = "Your Name"
+  author = "qudayan"
   description = "Writing from Obsidian, deployed with Hugo"
 
 [markup]
