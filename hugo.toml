@@ -9,3 +9,28 @@ title = "qudayan's Blog"
 [markup]
   [markup.highlight]
     style = "monokai"
+
+ignoreFiles = ["templates/"]
+
+[module]
+  [[module.mounts]]
+    source = "content/content"
+    target = "content"
+  [[module.mounts]]
+    source = "archetypes"
+    target = "archetypes"
+  [[module.mounts]]
+    source = "layouts"
+    target = "layouts"
+  [[module.mounts]]
+    source = "static"
+    target = "static"
+  [[module.mounts]]
+    source = "data"
+    target = "data"
+  [[module.mounts]]
+    source = "assets"
+    target = "assets"
+  [[module.mounts]]
+    source = "i18n"
+    target = "i18n"
