@@ -1,7 +1,6 @@
-﻿baseURL = "https://YOUR_USERNAME.github.io/YOUR_REPO/"
+baseURL = "https://YOUR_USERNAME.github.io/"
 languageCode = "zh-CN"
 title = "My Blog"
-theme = "papermod"
 
 [params]
   author = "Your Name"
