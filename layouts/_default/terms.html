@@ -1,0 +1,28 @@
+{{ define "main" }}
+<h1 class="page-title">{{ .Title }}</h1>
+<p class="page-desc">{{ len .Data.Terms }} 个标签</p>
+
+{{ $terms := .Data.Terms.Alphabetical }}
+{{ $maxCount := 0 }}{{ range $terms }}{{ if gt .Count $maxCount }}{{ $maxCount = .Count }}{{ end }}{{ end }}
+
+<div class="tag-section-header">按热门排序</div>
+<div class="tag-grid">
+  {{ range $terms }}
+  {{ $popularity := div (mul .Count 100) $maxCount }}
+  <a href="{{ .Page.RelPermalink }}" class="tag-card" style="--popularity:{{ $popularity }}">
+    <span class="tag-card-title">{{ .Page.Title }}</span>
+    <span class="tag-card-count">{{ .Count }} 篇</span>
+    <span class="tag-card-bar" style="width:{{ $popularity }}%"></span>
+  </a>
+  {{ end }}
+</div>
+
+<div class="tag-section-header">按字母排序</div>
+<div class="tag-cloud">
+  {{ range $terms }}
+  <a href="{{ .Page.RelPermalink }}" class="tag-cloud-item" style="font-size: {{ add 0.75 (mul (div (float .Count) $maxCount) 0.8) }}rem">
+    {{ .Page.Title }}<span class="tag-cloud-count">{{ .Count }}</span>
+  </a>
+  {{ end }}
+</div>
+{{ end }}

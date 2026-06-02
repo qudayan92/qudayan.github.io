@@ -1,0 +1,19 @@
+<div class="reading-progress-container">
+  <div class="reading-progress" id="readingProgress" style="width: 0%;"></div>
+</div>
+<script>
+  (function() {
+    var progress = document.getElementById('readingProgress');
+    if (!progress) return;
+    
+    function updateProgress() {
+      var scrollTop = window.scrollY;
+      var docHeight = document.body.scrollHeight - window.innerHeight;
+      var percent = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+      progress.style.width = percent + '%';
+    }
+    
+    window.addEventListener('scroll', updateProgress);
+    window.addEventListener('load', updateProgress);
+  })();
+</script>

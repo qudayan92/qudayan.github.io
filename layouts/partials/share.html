@@ -1,0 +1,38 @@
+<div class="share-section">
+  <div class="share-title">分享这篇博文</div>
+  <div class="share-buttons">
+    <a class="share-btn share-twitter" href="https://twitter.com/intent/tweet?url={{ .Permalink }}&text={{ .Title }}" target="_blank" rel="noopener" title="分享到Twitter">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+      <span>X</span>
+    </a>
+    <a class="share-btn share-weibo" href="https://service.weibo.com/share/share.php?url={{ .Permalink }}&title={{ .Title }}" target="_blank" rel="noopener" title="分享到微博">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M10.098 20.323c-3.977.391-7.414-1.406-7.672-4.02-.259-2.609 2.759-5.047 6.74-5.441 3.979-.394 7.413 1.404 7.671 4.018.259 2.6-2.759 5.049-6.739 5.443z"/></svg>
+      <span>微博</span>
+    </a>
+    <a class="share-btn share-wechat" href="#" onclick="alert('微信分享功能需要在浏览器中打开'); return false;" title="分享到微信">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M11.82 16.68c-.61 0-1.15-.15-1.61-.44l-3.06 1.36c-1.02.45-2.11.17-2.83-.66-.73-.84-.82-2.06-.21-3.06.27-.46.63-.87 1.06-1.21l-1.16-2.02c-.81-1.41-.65-3.16.42-4.34 1.07-1.18 2.81-1.35 4.06-.36l2.94 2.57c1.35-.66 2.43-.05 2.91.83.48.88.27 2.05-.52 3.17-.85 1.19-1.91 2.13-3.14 2.75l1.91 3.32c.66 1.15.53 2.66-.32 3.75-.85 1.09-2.26 1.47-3.54 1.02zM7.5 9.63c-.76 0-1.45.2-2.01.57-.56.37-.97.9-1.15 1.53-.18.63-.11 1.31.19 1.91.3.6.76 1.09 1.32 1.41.56.32 1.2.52 1.87.57.67.05 1.33-.15 1.91-.57.58-.42.97-1.04 1.09-1.79.12-.75-.13-1.51-.68-2.12-.55-.61-1.28-1.03-2.09-1.08-.02 0-.03 0-.05.01zM16.5 9.63c-.76 0-1.45.2-2.01.57-.56.37-.97.9-1.15 1.53-.18.63-.11 1.31.19 1.91.3.6.76 1.09 1.32 1.41.56.32 1.2.52 1.87.57.67.05 1.33-.15 1.91-.57.58-.42.97-1.04 1.09-1.79.12-.75-.13-1.51-.68-2.12-.55-.61-1.28-1.03-2.09-1.08-.02 0-.03 0-.05.01z"/></svg>
+      <span>微信</span>
+    </a>
+    <a class="share-btn share-zhihu" href="https://www.zhihu.com/pub/share?url={{ .Permalink }}&query={{ .Title }}" target="_blank" rel="noopener" title="分享到知乎">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-1-13h2v6h-2zm0 8h2v2h-2z"/></svg>
+      <span>知乎</span>
+    </a>
+    <button class="share-btn share-copy" id="shareCopyBtn" title="复制链接">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+      <span id="shareCopyText">复制链接</span>
+    </button>
+  </div>
+</div>
+<script>
+  (function(){
+    var b=document.getElementById("shareCopyBtn");
+    var t=document.getElementById("shareCopyText");
+    var u="{{ .Permalink }}";
+    b.onclick=function(){
+      navigator.clipboard.writeText(u).then(function(){
+        t.textContent="已复制";
+        setTimeout(function(){t.textContent="复制链接"},1500)
+      })
+    }
+  })();
+</script>

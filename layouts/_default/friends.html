@@ -1,0 +1,23 @@
+{{ define "main" }}
+<h1 class="page-title">{{ .Title }}</h1>
+
+<div class="post-content">
+  {{ .Content }}
+</div>
+
+{{ if .Site.Data.friends }}
+<div class="friend-grid">
+  {{ range .Site.Data.friends }}
+  <a href="{{ .url }}" class="friend-card" target="_blank" rel="noopener">
+    <div class="friend-avatar">
+      {{ if .avatar }}<img src="{{ .avatar }}" alt="{{ .name }}" />{{ else }}{{ substr .name 0 1 }}{{ end }}
+    </div>
+    <div class="friend-info">
+      <span class="friend-name">{{ .name }}</span>
+      <span class="friend-desc">{{ .description }}</span>
+    </div>
+  </a>
+  {{ end }}
+</div>
+{{ end }}
+{{ end }}

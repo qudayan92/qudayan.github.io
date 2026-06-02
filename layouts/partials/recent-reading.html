@@ -1,0 +1,14 @@
+{{ $recent := first 3 (where .Site.RegularPages "Type" "posts").ByDate.Reverse }}
+{{ if $recent }}
+<div class="recent-reading">
+  <h3 class="section-title">最近阅读</h3>
+  <div class="recent-grid">
+    {{ range $recent }}
+    <a href="{{ .RelPermalink }}" class="recent-card">
+      <span class="recent-title">{{ .Title }}</span>
+      <span class="recent-date">{{ .Date.Format "01-02" }}</span>
+    </a>
+    {{ end }}
+  </div>
+</div>
+{{ end }}

@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="{{ .Site.LanguageCode }}">
+{{ partial "head.html" . }}
+  <style>
+    .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; flex-shrink: 0; }
+    .logo-text { font-family: "STKaiti","KaiTi","楷体","Noto Serif SC","PingFang SC",serif; font-size: 1.25rem; font-weight: 700; color: var(--ink); letter-spacing: 0.06em; white-space: nowrap; }
+    .logo img { height: 40px; width: auto; display: block; border-radius: 12px; flex-shrink: 0; }
+    .site-header .container { max-width: none; padding-left: var(--spacing); padding-right: var(--spacing); position: relative; }
+    .site-header nav { position: absolute; left: 50%; transform: translateX(-50%); display: flex; gap: 1.5rem; white-space: nowrap; flex-shrink: 0; }
+    @media (max-width: 600px) { .site-header .container { position: static; } .site-header nav { position: static; transform: none; flex-wrap: wrap; gap: 1rem; } .magazine-title { font-size: 3rem; } .magazine-featured-card { grid-template-columns: 1fr; } .magazine-featured-visual { padding: 1rem; flex-direction: row; } }
+  
+    /* ── Discover Page ───────────────────────── */
+    .page-desc { font-size: 0.85rem; color: var(--ink-muted); margin-top: -0.75rem; margin-bottom: 2.5rem; letter-spacing: 0.04em; text-align: left; }
+    .discover-featured { margin-bottom: 2.5rem; }
+    .discover-featured-card { display: grid; grid-template-columns: 140px 1fr; background: var(--surface); border: 1px solid var(--stone); border-radius: var(--radius-lg); overflow: hidden; text-decoration: none; box-shadow: var(--shadow-md); transition: box-shadow 0.3s,transform 0.3s; }
+    .discover-featured-card:hover { box-shadow: var(--shadow-hover); transform: translateY(-3px); }
+    .discover-featured-visual { background: linear-gradient(135deg, rgba(184,131,74,0.2) 0%, rgba(184,131,74,0.05) 100%); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.5rem; padding: 1.5rem 1rem; }
+    .discover-featured-icon { font-size: 2rem; color: var(--copper); opacity: 0.6; }
+    .discover-featured-badge { font-size: 0.65rem; font-weight: 600; color: var(--copper); text-transform: uppercase; letter-spacing: 0.2em; background: rgba(184,131,74,0.1); padding: 0.2rem 0.8rem; border-radius: 999px; }
+    .discover-featured-body { padding: 1.25rem 1.5rem; display: flex; flex-direction: column; justify-content: center; gap: 0.5rem; }
+    .discover-featured-meta { font-size: 0.75rem; color: var(--ink-muted); letter-spacing: 0.02em; }
+    .discover-featured-title { font-size: 1.3rem; font-weight: 700; color: var(--ink); line-height: 1.35; }
+    .discover-featured-excerpt { font-size: 0.85rem; color: var(--ink-muted); line-height: 1.6; }
+    .discover-featured-tags { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+    .discover-tag { font-size: 0.72rem; color: var(--copper); background: rgba(184,131,74,0.06); padding: 0.15rem 0.55rem; border-radius: 999px; }
+    .discover-bubbles { margin-bottom: 2.5rem; }
+    .discover-section-title { font-size: 0.78rem; font-weight: 600; color: var(--copper); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 0.75rem; }
+    .discover-bubbles-grid { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .discover-bubble { display: inline-flex; align-items: center; gap: 0.3rem; padding: 0.3rem 0.8rem; border: 1px solid var(--stone); border-radius: 999px; text-decoration: none; background: var(--surface); color: var(--ink-muted); font-size: 0.82rem; transition: border-color 0.2s,background 0.2s,transform 0.2s; box-shadow: var(--shadow-xs); }
+    .discover-bubble:hover { border-color: var(--copper); background: rgba(184,131,74,0.06); transform: translateY(-2px); }
+    .discover-bubble-text { font-weight: 500; }
+    .discover-bubble-count { font-size: 0.65em; opacity: 0.5; }
+    .discover-list { margin-bottom: 2rem; }
+    .discover-list-grid { display: flex; flex-direction: column; gap: 0.5rem; }
+    .discover-list-card { display: flex; align-items: center; gap: 0.8rem; padding: 0.75rem 1rem; background: var(--surface); border: 1px solid var(--stone); border-radius: var(--radius); text-decoration: none; box-shadow: var(--shadow-xs); transition: border-color 0.2s,box-shadow 0.2s,transform 0.2s; }
+    .discover-list-card:hover { border-color: var(--copper); box-shadow: var(--shadow-sm); transform: translateX(4px); }
+    .discover-list-num { font-size: 1rem; font-weight: 700; color: var(--stone-deep); font-family: "SF Mono","Fira Code",monospace; width: 1.5rem; flex-shrink: 0; }
+    .discover-list-card:hover .discover-list-num { color: var(--copper); }
+    .discover-list-content { display: flex; align-items: center; gap: 0.8rem; flex: 1; min-width: 0; }
+    .discover-list-content time { font-size: 0.72rem; color: var(--ink-muted); font-family: "SF Mono","Fira Code",monospace; width: 2.4rem; flex-shrink: 0; }
+    .discover-list-title { font-size: 0.88rem; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .discover-list-card:hover .discover-list-title { color: var(--copper); }
+    .discover-search { display: flex; align-items: center; gap: 0.75rem; padding: 1rem 1.25rem; border: 2px dashed var(--stone); border-radius: var(--radius); cursor: pointer; transition: border-color 0.2s; margin-bottom: 2rem; }
+    .discover-search:hover { border-color: var(--copper); }
+    .discover-search svg { color: var(--ink-muted); flex-shrink: 0; }
+    .discover-search span { font-size: 0.88rem; color: var(--ink-muted); flex: 1; }
+    .discover-search kbd { background: var(--surface); border: 1px solid var(--stone); border-radius: 4px; padding: 0.15em 0.5em; font-family: inherit; font-size: 0.75rem; color: var(--ink-muted); }
+    @media (max-width: 600px) {
+      .discover-featured-card { grid-template-columns: 1fr; }
+      .discover-featured-visual { padding: 1rem; flex-direction: row; }
+    }/* ── Share + Comments ─────────────────── */
+    .share-section { margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid var(--stone); }
+    .share-title { font-size: 0.78rem; font-weight: 600; color: var(--ink-muted); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 0.75rem; }
+    .share-buttons { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .share-btn { display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.4rem 0.85rem; border-radius: var(--radius-sm); font-size: 0.8rem; text-decoration: none; cursor: pointer; border: 1px solid var(--stone); background: var(--surface); color: var(--ink-muted); transition: all 0.2s; font-family: inherit; }
+    .share-btn:hover { border-color: var(--copper); color: var(--copper); box-shadow: var(--shadow-xs); }
+    .share-btn svg { flex-shrink: 0; }
+    .comments-section { margin-top: 3rem; padding-top: 2rem; border-top: 1px solid var(--stone); }
+    .comments-title { font-size: 1rem; font-weight: 600; margin-bottom: 1rem; }
+
+    /* ── Timeline ─────────────────────────── */
+    .timeline { margin-top: 2rem; }
+    .timeline-year { margin-bottom: 2.5rem; }
+    .timeline-year-label { font-size: 1.3rem; font-weight: 700; color: var(--copper); margin-bottom: 0.75rem; padding-bottom: 0.4rem; border-bottom: 2px solid var(--copper); display: inline-block; }
+    .timeline-items { display: flex; flex-direction: column; gap: 0.3rem; }
+    .timeline-item { display: flex; align-items: center; gap: 0.8rem; padding: 0.5rem 0; border-bottom: 1px dashed var(--stone); }
+    .timeline-date { font-size: 0.78rem; color: var(--ink-muted); width: 3.2rem; flex-shrink: 0; font-family: "SF Mono","Fira Code",monospace; }
+    .timeline-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--copper); flex-shrink: 0; }
+    .timeline-title { font-size: 0.92rem; color: var(--ink); text-decoration: none; }
+    .timeline-title:hover { color: var(--copper); }
+
+    /* ── Tag Cloud ────────────────────────── */
+    .tag-cloud { display: flex; flex-wrap: wrap; gap: 0.6rem 1rem; margin-top: 2rem; justify-content: center; }
+    .tag-cloud-item { display: inline-flex; align-items: center; gap: 0.3rem; color: var(--ink-muted); text-decoration: none; padding: 0.2rem 0; transition: color 0.2s; }
+    .tag-cloud-item:hover { color: var(--copper); }
+    .tag-cloud-count { font-size: 0.65em; color: var(--copper); background: rgba(184,131,74,0.08); padding: 0.05rem 0.4rem; border-radius: 999px; }
+
+    /* ── Friend Grid ──────────────────────── */
+    .friend-grid { display: flex; flex-direction: column; gap: 0.5rem; margin-top: 1rem; }
+    .friend-card { display: flex; align-items: center; gap: 0.75rem; padding: 0.75rem 1rem; background: var(--surface); border: 1px solid var(--stone); border-radius: var(--radius); text-decoration: none; transition: all 0.2s; box-shadow: var(--shadow-xs); }
+    .friend-card:hover { border-color: var(--copper); box-shadow: var(--shadow-sm); }
+    .friend-avatar { width: 36px; height: 36px; border-radius: 50%; background: var(--paper-lift); display: flex; align-items: center; justify-content: center; font-size: 1rem; overflow: hidden; flex-shrink: 0; }
+    .friend-avatar img { width: 100%; height: 100%; object-fit: cover; }
+    .friend-info { display: flex; flex-direction: column; gap: 0.15rem; }
+    .friend-name { font-size: 0.9rem; font-weight: 500; color: var(--ink); }
+    .friend-card:hover .friend-name { color: var(--copper); }
+    .friend-desc { font-size: 0.75rem; color: var(--ink-muted); }
+
+    /* ── Lazy Loading ─────────────────────── */
+    img[loading="lazy"] { opacity: 0; transition: opacity 0.3s; }
+    img[loading="lazy"].loaded { opacity: 1; }
+  
+    /* ── Tag Grid (Enhanced) ────────────── */
+    .tag-section-header { font-size: 0.82rem; font-weight: 600; color: var(--copper); text-transform: uppercase; letter-spacing: 0.06em; margin-top: 2rem; margin-bottom: 0.75rem; }
+    .tag-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 0.6rem; margin-bottom: 1rem; }
+    .tag-card { position: relative; display: flex; flex-direction: column; gap: 0.3rem; padding: 0.75rem 1rem; background: var(--surface); border: 1px solid var(--stone); border-radius: var(--radius); text-decoration: none; overflow: hidden; transition: border-color 0.2s,box-shadow 0.2s,transform 0.2s; box-shadow: var(--shadow-xs); }
+    .tag-card:hover { border-color: var(--copper); box-shadow: var(--shadow-sm); transform: translateY(-2px); }
+    .tag-card-title { font-size: 0.9rem; font-weight: 500; color: var(--ink); }
+    .tag-card:hover .tag-card-title { color: var(--copper); }
+    .tag-card-count { font-size: 0.75rem; color: var(--ink-muted); }
+    .tag-card-bar { position: absolute; bottom: 0; left: 0; height: 3px; background: linear-gradient(90deg, var(--copper), rgba(184,131,74,0.3)); border-radius: 0 2px 0 0; transition: width 0.5s ease; }
+    .tag-card:hover .tag-card-bar { height: 4px; }
+
+    /* ── Recent Reading ──────────────────── */
+    .recent-reading { margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--stone); }
+    .section-title { font-size: 0.82rem; font-weight: 600; color: var(--ink-muted); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 0.75rem; }
+    .recent-grid { display: flex; flex-direction: column; gap: 0.5rem; }
+    .recent-card { display: flex; justify-content: space-between; align-items: center; padding: 0.6rem 0.9rem; background: var(--surface); border: 1px solid var(--stone); border-radius: var(--radius); text-decoration: none; transition: border-color 0.2s,box-shadow 0.2s; box-shadow: var(--shadow-xs); }
+    .recent-card:hover { border-color: var(--copper); box-shadow: var(--shadow-sm); }
+    .recent-title { font-size: 0.88rem; color: var(--ink); }
+    .recent-card:hover .recent-title { color: var(--copper); }
+    .recent-date { font-size: 0.75rem; color: var(--ink-muted); }
+
+    /* ── Reading Progress Bar ─────────────── */
+    .reading-progress-container { position: fixed; top: 0; left: 0; width: 100%; height: 3px; z-index: 9999; }
+    .reading-progress { height: 100%; background: linear-gradient(90deg, var(--copper), rgba(184,131,74,0.3)); transition: width 0.2s ease; }</style>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="stylesheet" href="/css/main.css">
+  {{ range .AlternativeOutputFormats -}}{{ printf "<link rel=\"%s\" type=\"%s\" href=\"%s\" title=\"%s\">" .Rel .MediaType.Type .Permalink $.Site.Title | safeHTML }}{{ end }}
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a href="/" class="logo"><img src="/logo.png" alt="明睿博客" loading="eager" /><span class="logo-text">明睿博客</span></a>
+      <nav>
+        <a href="/">首页</a>
+        <a href="/posts/">文章</a>
+        <a href="/discover/">发现</a>
+        <a href="/index.xml" title="RSS 订阅">RSS</a>
+        <button class="search-toggle" id="searchToggle" title="搜索 (Ctrl+K)" aria-label="搜索">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+            <circle cx="6.5" cy="6.5" r="4.5"/>
+            <line x1="10.5" y1="10.5" x2="14.5" y2="14.5"/>
+          </svg>
+          <span class="search-toggle-text">搜索</span>
+          <kbd class="search-toggle-kbd">⌘K</kbd>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Search Modal -->
+  <div class="search-modal" id="searchModal">
+    <div class="search-modal-backdrop"></div>
+    <div class="search-modal-panel">
+      <div class="search-modal-header">
+        <input type="text" id="modalSearchInput" class="search-modal-input" placeholder="输入关键词搜索..." autocomplete="off" autofocus>
+        <button class="search-modal-close" id="searchModalClose" aria-label="关闭">&times;</button>
+      </div>
+      <div id="modalSearchResults" class="search-modal-results"></div>
+      <div class="search-modal-hint">
+        <kbd>Esc</kbd> 关闭 &middot; <kbd>&uarr;</kbd><kbd>&darr;</kbd> 导航 &middot; <kbd>Enter</kbd> 打开
+      </div>
+    </div>
+  </div>
+
+  <main class="container">
+    {{ block "main" . }}{{ end }}
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; {{ now.Year }} {{ .Site.Params.author }} &middot; <a href="/index.xml">RSS</a> &middot; 由 <a href="https://gohugo.io">Hugo</a> 驱动</p>
+      {{ if eq .Kind "home" }}<p style="margin-top:0.5rem;font-size:0.78rem"><a href="/friends/">友链</a> &middot; <a href="/about/">关于</a></p>{{ end }}
+    </div>
+  </footer>
+
+  <a href="#" class="back-to-top" id="backToTop" title="回到顶部">&uarr;</a>
+
+  <script>
+    // Back to top
+    (function() {
+      const btn = document.getElementById('backToTop');
+      window.addEventListener('scroll', () => {
+        btn.classList.toggle('visible', window.scrollY > 300);
+      });
+    })();
+
+    // Reading progress bar
+    (function() {
+      const bar = document.getElementById('progressBar');
+      if (!bar) return;
+      window.addEventListener('scroll', () => {
+        const h = document.documentElement.scrollHeight - window.innerHeight;
+        bar.style.width = h > 0 ? (window.scrollY / h * 100) + '%' : '0';
+      });
+    })();
+
+    // Copy code button
+    function copyCode(btn) {
+      const code = btn.parentElement.querySelector('code');
+      if (!code) return;
+      navigator.clipboard.writeText(code.textContent).then(() => {
+        btn.textContent = '已复制';
+        btn.classList.add('copied');
+        setTimeout(() => { btn.textContent = '复制'; btn.classList.remove('copied'); }, 2000);
+      });
+    }
+
+    // Search modal
+    (function() {
+      const toggle = document.getElementById('searchToggle');
+      const modal = document.getElementById('searchModal');
+      const close = document.getElementById('searchModalClose');
+      const input = document.getElementById('modalSearchInput');
+      const results = document.getElementById('modalSearchResults');
+      const backdrop = modal.querySelector('.search-modal-backdrop');
+      let idx = null;
+      let selectedIdx = -1;
+
+      fetch('/index.json')
+        .then(r => r.json())
+        .then(posts => {
+          idx = posts.map(p => ({
+            title: p.title,
+            summary: p.summary || '',
+            url: p.url,
+            date: p.date,
+            tags: (p.tags || []).join(' '),
+            categories: (p.categories || []).join(' '),
+            content: p.content || ''
+          }));
+        });
+
+      function open() {
+        modal.classList.add('active');
+        input.value = '';
+        results.innerHTML = '';
+        selectedIdx = -1;
+        setTimeout(() => input.focus(), 100);
+      }
+
+      function closeModal() {
+        modal.classList.remove('active');
+      }
+
+      toggle.addEventListener('click', open);
+      close.addEventListener('click', closeModal);
+      backdrop.addEventListener('click', closeModal);
+
+      // ⌘K / Ctrl+K shortcut
+      document.addEventListener('keydown', function(e) {
+        if ((e.metaKey || e.ctrlKey) && e.key === 'k') {
+          e.preventDefault();
+          modal.classList.contains('active') ? closeModal() : open();
+        }
+      });
+
+      input.addEventListener('input', function() {
+        const q = this.value.trim().toLowerCase();
+        if (!q || !idx) { results.innerHTML = ''; selectedIdx = -1; return; }
+
+        const found = idx.filter(p => {
+          const haystack = (p.title + ' ' + p.summary + ' ' + p.content + ' ' + p.tags + ' ' + p.categories).toLowerCase();
+          return haystack.includes(q);
+        }).slice(0, 12);
+
+        selectedIdx = found.length > 0 ? 0 : -1;
+
+        if (found.length === 0) {
+          results.innerHTML = '<div class="smr-empty">未找到相关文章</div>';
+          return;
+        }
+
+        results.innerHTML = found.map((p, i) => `
+          <a href="${p.url}" class="smr-item${i === 0 ? ' selected' : ''}" data-index="${i}">
+            <span class="smr-title">${highlight(p.title, q)}</span>
+            <span class="smr-date">${p.date}</span>
+            <span class="smr-summary">${highlight(p.summary.substring(0, 120), q)}</span>
+          </a>
+        `).join('');
+      });
+
+      // Keyboard navigation
+      input.addEventListener('keydown', function(e) {
+        const items = results.querySelectorAll('.smr-item');
+        if (e.key === 'ArrowDown') {
+          e.preventDefault();
+          if (items.length === 0) return;
+          selectedIdx = Math.min(selectedIdx + 1, items.length - 1);
+          updateSelection(items);
+        } else if (e.key === 'ArrowUp') {
+          e.preventDefault();
+          if (items.length === 0) return;
+          selectedIdx = Math.max(selectedIdx - 1, 0);
+          updateSelection(items);
+        } else if (e.key === 'Enter') {
+          e.preventDefault();
+          if (selectedIdx >= 0 && items[selectedIdx]) {
+            items[selectedIdx].click();
+          }
+        } else if (e.key === 'Escape') {
+          closeModal();
+        }
+      });
+
+      function updateSelection(items) {
+        items.forEach((el, i) => el.classList.toggle('selected', i === selectedIdx));
+        const sel = items[selectedIdx];
+        if (sel) sel.scrollIntoView({ block: 'nearest' });
+      }
+
+      function highlight(text, q) {
+        const re = new RegExp(`(${q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})`, 'gi');
+        return text.replace(re, '<mark>$1</mark>');
+      }
+    })();
+  </script>
+
+  <script>
+    (function(){document.querySelectorAll('img[loading="lazy"]').forEach(function(i){if(i.complete){i.classList.add('loaded');return}i.addEventListener('load',function(){i.classList.add('loaded')});i.addEventListener('error',function(){i.classList.add('loaded')})})})();
+  </script>
+</body>
+</html>

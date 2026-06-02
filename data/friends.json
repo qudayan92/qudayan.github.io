@@ -1,0 +1,12 @@
+[
+  {
+    "name": "Hugo",
+    "url": "https://gohugo.io",
+    "description": "最快的静态站点生成器"
+  },
+  {
+    "name": "Obsidian",
+    "url": "https://obsidian.md",
+    "description": "本地优先的知识管理工具"
+  }
+]

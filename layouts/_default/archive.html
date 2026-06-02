@@ -1,0 +1,20 @@
+{{ define "main" }}
+<h1 class="page-title">{{ .Title }}</h1>
+
+<div class="timeline">
+  {{ range (where .Site.RegularPages "Type" "posts").GroupByDate "2006" }}
+  <div class="timeline-year">
+    <h2 class="timeline-year-label">{{ .Key }}</h2>
+    <div class="timeline-items">
+      {{ range .Pages.ByDate.Reverse }}
+      <div class="timeline-item">
+        <time class="timeline-date">{{ .Date.Format "01-02" }}</time>
+        <div class="timeline-dot"></div>
+        <a href="{{ .RelPermalink }}" class="timeline-title">{{ .Title }}</a>
+      </div>
+      {{ end }}
+    </div>
+  </div>
+  {{ end }}
+</div>
+{{ end }}

@@ -1,0 +1,81 @@
+{{ define "main" }}
+{{ $posts := where .Site.RegularPages "Type" "posts" }}
+{{ $featured := index ($posts.ByDate.Reverse) 0 }}
+{{ $recent := after 1 ($posts.ByDate.Reverse) | first 6 }}
+
+<h1 class="page-title">{{ .Title }}</h1>
+<p class="page-desc">{{ len $posts }} 篇文章 &middot; {{ len .Site.Taxonomies.tags }} 个标签 &middot; 持续更新</p>
+
+{{ if $featured }}
+<div class="discover-featured">
+  <a href="{{ $featured.RelPermalink }}" class="discover-featured-card">
+    <div class="discover-featured-visual">
+      <div class="discover-featured-icon">&#9733;</div>
+      <div class="discover-featured-badge">精选</div>
+    </div>
+    <div class="discover-featured-body">
+      <div class="discover-featured-meta">
+        <time>{{ $featured.Date.Format "2006.01.02" }}</time>
+        <span>&middot; {{ $featured.ReadingTime }} 分钟阅读</span>
+      </div>
+      <h2 class="discover-featured-title">{{ $featured.Title }}</h2>
+      <p class="discover-featured-excerpt">{{ $featured.Summary | plainify | truncate 120 }}</p>
+      <div class="discover-featured-tags">
+        {{ range $featured.Params.tags }}
+        <span class="discover-tag">#{{ . }}</span>
+        {{ end }}
+      </div>
+    </div>
+  </a>
+</div>
+{{ end }}
+
+<div class="discover-bubbles">
+  <h3 class="discover-section-title">标签探索</h3>
+  <div class="discover-bubbles-grid">
+    {{ range .Site.Taxonomies.tags.ByCount }}
+    <a href="{{ .Page.RelPermalink }}" class="discover-bubble">
+      <span class="discover-bubble-text">{{ .Page.Title }}</span>
+      <span class="discover-bubble-count">{{ .Count }}</span>
+    </a>
+    {{ end }}
+  </div>
+</div>
+
+{{ with .Site.Taxonomies.categories }}
+<div class="discover-bubbles">
+  <h3 class="discover-section-title">分类浏览</h3>
+  <div class="discover-bubbles-grid">
+    {{ range .ByCount }}
+    <a href="{{ .Page.RelPermalink }}" class="discover-bubble" style="background:rgba(184,131,74,0.06);border-color:rgba(184,131,74,0.2)">
+      <span class="discover-bubble-text">{{ .Page.Title }}</span>
+      <span class="discover-bubble-count">{{ .Count }}</span>
+    </a>
+    {{ end }}
+  </div>
+</div>
+{{ end }}
+
+{{ if $recent }}
+<div class="discover-list">
+  <h3 class="discover-section-title">{{ len $recent }} 篇最近文章</h3>
+  <div class="discover-list-grid">
+    {{ range $i, $post := $recent }}
+    <a href="{{ $post.RelPermalink }}" class="discover-list-card">
+      <span class="discover-list-num">{{ add $i 1 | printf "%02d" }}</span>
+      <div class="discover-list-content">
+        <time>{{ $post.Date.Format "01-02" }}</time>
+        <span class="discover-list-title">{{ $post.Title }}</span>
+      </div>
+    </a>
+    {{ end }}
+  </div>
+</div>
+{{ end }}
+
+<div class="discover-search" onclick="document.getElementById('searchToggle').click()">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+  <span>搜索更多内容</span>
+  <kbd>Ctrl+K</kbd>
+</div>
+{{ end }}

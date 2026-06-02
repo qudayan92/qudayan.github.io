@@ -1,11 +1,15 @@
-baseURL = "https://qudayan92.github.io/"
+# 仓库名 qudayan92/qudayan.github.io 是项目站点，URL 嵌套为 /qudayan.github.io/
+# 若要改为用户站点 https://qudayan92.github.io/，需在 GitHub 将仓库改名为 qudayan92.github.io
+baseURL = "https://qudayan92.github.io/qudayan.github.io/"
 languageCode = "zh-CN"
-title = "qudayan's Blog"
+title = "明睿博客"
 theme = "paper"
 
 [params]
   author = "qudayan"
   description = "用 Obsidian 写作，Git 发布，Hugo 构建的个人博客"
+  mainSections = ["posts"]
+  ogImage = "/logo.png"
 
 [markup]
   [markup.highlight]
@@ -38,3 +42,36 @@ ignoreFiles = ["templates/"]
 
 [outputs]
   home = ["HTML", "RSS", "JSON"]
+  section = ["HTML", "RSS"]
+  page = ["HTML"]
+
+[outputFormats]
+  [outputFormats.RSS]
+    mediatype = "application/rss+xml"
+    baseName = "index"
+
+[sitemap]
+  changefreq = "weekly"
+  priority = 0.5
+  filename = "sitemap.xml"
+
+[related]
+  threshold = 80
+  includeNewer = true
+  toLower = false
+  [[related.indices]]
+    name = "tags"
+    weight = 80
+  [[related.indices]]
+    name = "categories"
+    weight = 60
+  [[related.indices]]
+    name = "keywords"
+    weight = 50
+  [[related.indices]]
+    name = "date"
+    weight = 10
+
+[taxonomies]
+  tag = "tags"
+  category = "categories"
