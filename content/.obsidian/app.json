@@ -4,5 +4,7 @@
   "attachmentFolderPath": "content/assets",
   "showUnsupportedFiles": false,
   "promptDelete": false,
-  "alwaysUpdateLinks": true
+  "alwaysUpdateLinks": true,
+  "useMarkdownLinks": true,
+  "newLinkFormat": "relative"
 }
